@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>A Quiet Space — Reminders & Motivation</title>
+    <style>
+        :root {
+            --bg-deep: #0a0f1d;
+            --bg-card: rgba(22, 30, 49, 0.5);
+            --border-color: rgba(51, 65, 85, 0.4);
+            --border-focus: #3b82f6;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent-blue: #3b82f6;
+            --accent-green: #10b981;
+            --accent-purple: #8b5cf6;
+            --accent-amber: #f59e0b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-deep);
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(59, 130, 246, 0.12) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(139, 92, 246, 0.1) 0px, transparent 50%);
+            background-attachment: fixed;
+            color: var(--text-primary);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 700px;
+            width: 100%;
+            background: var(--bg-card);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: 50px 40px;
+            border-radius: 24px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.05);
+            border: 1px solid var(--border-color);
+            margin-bottom: 35px;
+            transition: border-color 0.3s ease;
+        }
+        .container:hover {
+            border-color: rgba(59, 130, 246, 0.35);
+        }
+
+        .quote-box {
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        p#quote {
+            font-size: clamp(1.2rem, 3.8vw, 1.55rem);
+            line-height: 1.65;
+            font-weight: 300;
+            font-style: italic;
+            color: #ffffff;
+            margin-bottom: 25px;
+            transition: opacity 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        p#author {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            font-weight: 600;
+            transition: opacity 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .tag {
+            display: inline-block;
+            align-self: center;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 6px 14px;
+            border-radius: 20px;
+            margin-bottom: 25px;
+            letter-spacing: 1px;
+            transition: all 0.35s ease;
+        }
+
+        .tag-comfort { background-color: rgba(59, 130, 246, 0.15); color: #93c5fd; border: 1px solid var(--accent-blue); }
+        .tag-motivation { background-color: rgba(16, 185, 129, 0.15); color: #6ee7b7; border: 1px solid var(--accent-green); }
+        .tag-mindfulness { background-color: rgba(139, 92, 246, 0.15); color: #e9d5ff; border: 1px solid var(--accent-purple); }
+        .tag-reality { background-color: rgba(245, 158, 11, 0.15); color: #fde047; border: 1px solid var(--accent-amber); }
+        .tag-custom { background-color: rgba(255,255,255,0.05); color: #ffffff; border: 1px solid rgba(255,255,255,0.2); }
+
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        button {
+            font-family: inherit;
+            color: white;
+            border: none;
+            padding: 14px 32px;
+            font-size: 0.95rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-blue);
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+        }
+        .btn-primary:hover { 
+            background-color: #2563eb; 
+            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.45);
+            transform: translateY(-1px);
+        }
+        button:active {
+            transform: translateY(1px);
+        }
+
+        .input-section {
+            max-width: 700px;
+            width: 100%;
+            background: var(--bg-card);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: 40px;
+            border-radius: 24px;
+            border: 1px solid var(--border-color);
+            text-align: left;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .input-section h3 {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 18px;
+            margin-bottom: 20px;
+        }
+        @media (min-width: 600px) {
+            .form-grid { grid-template-columns: 1fr 1fr; }
+            .grid-span-2 { grid-column: span 2; }
+        }
+
+        label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 6px;
+        }
+
+        textarea, input[type="text"], select {
+            width: 100%;
+            background-color: rgba(10, 15, 29, 0.5);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 12px 16px;
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 0.95rem;
+            transition: all 0.25s;
+        }
+
+        textarea { resize: vertical; min-height: 90px; }
+        textarea:focus, input[type="text"]:focus, select:focus {
+            outline: none;
+            border-color: var(--border-focus);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+        }
+
+        .btn-submit {
+            background-color: var(--accent-purple);
+            padding: 12px 24px;
+            font-size: 0.95rem;
+            border-radius: 12px;
+            width: 100%;
+        }
+        .btn-submit:hover { 
+            background-color: #7c3aed; 
+            transform: translateY(-1px);
+        }
+
+        .success-msg {
+            color: var(--accent-green);
+            font-size: 0.85rem;
+            margin-top: 12px;
+            text-align: center;
+            font-weight: 500;
+            opacity: 0;
+            display: none;
+            transition: opacity 0.3s ease;
+        }
+
+        footer {
+            margin-top: 50px;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            max-width: 600px;
+        }
+
+        footer a {
+            color: var(--accent-blue);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        footer a:hover { text-decoration: underline; }
+
+        .crisis-box {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 12px;
+            background: rgba(10, 15, 29, 0.4);
+            border: 1px dashed var(--border-color);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="quote-box">
+            <span id="tag" class="tag tag-comfort">Comfort</span>
+            <p id="quote">"Give yourself another day, another chance. You will find your courage again. Don't give up yet."</p>
+            <p id="author">— Comforting Reminder</p>
+        </div>
+        <div class="btn-group">
+            <button class="btn-primary" onclick="getNewQuote()">Show Next Thought</button>
+        </div>
+    </div>
+
+    <div class="input-section">
+        <h3>Add Your Own Safe Thought or Reminder</h3>
+        <div class="form-grid">
+            <div class="grid-span-2">
+                <label for="customText">Your Favorite Quote or Personal Reminder</label>
+                <textarea id="customText" placeholder="Type words that bring you comfort or light..."></textarea>
+            </div>
+            <div>
+                <label for="customAuthor">Author / Source</label>
+                <input type="text" id="customAuthor" placeholder="e.g., Unknown, Yourself, a Book (Optional)">
+            </div>
+            <div>
+                <label for="customType">Type of Quote</label>
+                <select id="customType">
+                    <option value="comfort">Comforting / Validating</option>
+                    <option value="motivation">Motivational / Sparking Hope</option>
+                    <option value="mindfulness">Mindfulness / Grounding</option>
+                    <option value="reality">Reality Check / Helpful Perspective</option>
+                </select>
+            </div>
+        </div>
+        <button class="btn-submit" onclick="addCustomQuote()">Save to My Space</button>
+        <div id="successMsg" class="success-msg">Your reminder has been safely saved! It will now appear when you browse thoughts.</div>
+    </div>
+
+    <footer>
+        <p>Take it one breath at a time. This is a completely private, safe space just for you.</p>
+        <div class="crisis-box">
+            If things feel too heavy, you are not alone. Call or text <a href="tel:988">988</a> (US/Canada) or text HOME to 741741 anytime for support. International options at <a href="https://findahelpline.com/" target="_blank">findahelpline.com</a>.
+        </div>
+    </footer>
+
+    <script>
+        const defaultQuotes = [
+            // --- COMFORT (1-51) ---
+            { text: "What you are feeling right now is not permanent. It is a storm, and like all storms, it will eventually run out of rain.", author: "Unknown", type: "comfort" },
+            { text: "There is a crack in everything. That's how the light gets in.", author: "Leonard Cohen", type: "comfort" },
+            { text: "You say you're 'depressed' — all I see is resilience. You are allowed to feel messed up. It doesn't mean you're defective — it means you're human.", author: "David Mitchell", type: "comfort" },
+            { text: "If you could only see how important you are to the lives of those you meet.", author: "Fred Rogers", type: "comfort" },
+            { text: "Give yourself permission to slow down. You are running a marathon, not a sprint.", author: "Therapy Directive", type: "comfort" },
+            { text: "You do not have to be good. You only have to let the soft animal of your body love what it loves.", author: "Mary Oliver", type: "comfort" },
+            { text: "This feeling will pass. It might take its time, but it will pass.", author: "Somatic Anchor", type: "comfort" },
+            { text: "You are allowed to just exist right now without fixing anything.", author: "Self-Compassion Protocol", type: "comfort" },
+            { text: "Be gentle with your healing. You are recovering from hidden fights.", author: "CBT Guide", type: "comfort" },
+            { text: "Your worth is constant. Nothing you did or failed to do today alters it.", author: "Unknown", type: "comfort" },
+            { text: "You survived the worst parts of your history. You can survive this hour.", author: "Resilience Core", type: "comfort" },
+            { text: "It is okay to be tired. Rest is not a reward; it is a human necessity.", author: "Recovery Manual", type: "comfort" },
+            { text: "The world is chaotic, but inside this moment, you are safe.", author: "Grounding Prompt", type: "comfort" },
+            { text: "You did enough today. Let that be the final thought of the night.", author: "Mindfulness Reminder", type: "comfort" },
+            { text: "You are not broken. You are responding to a broken environment.", author: "Trauma-Informed Note", type: "comfort" },
+            { text: "Allow yourself to take up space. You belong here.", author: "Existential Compass", type: "comfort" },
+            { text: "Your feelings are valid, even if they don't feel logical right now.", author: "Validation Matrix", type: "comfort" },
+            { text: "Tears are just a release valve. Let the pressure normalize.", author: "Somatic Manual", type: "comfort" },
+            { text: "There is no deadline for figuring your life out.", author: "Timeline Reset", type: "comfort" },
+            { text: "You are doing much better than your anxious brain tells you.", author: "Reality Check", type: "comfort" },
+            { text: "It's fine if all you did today was keep your heart beating.", author: "Survival Baseline", type: "comfort" },
+            { text: "Your small steps still cover distance. Do not mock them.", author: "Pacing Method", type: "comfort" },
+            { text: "Wrap yourself in patience. Change happens invisibly.", author: "Nature Analogy", type: "comfort" },
+            { text: "You don't need to earn love or safety. They are baselines.", author: "Humanist Framework", type: "comfort" },
+            { text: "Heavy hearts can still climb hills. Take your time.", author: "Proverb", type: "comfort" },
+            { text: "Let go of the version of today you think you should have had.", author: "Radical Acceptance", type: "comfort" },
+            { text: "You are a safe harbor for yourself. Drop anchor here.", author: "Visual Metaphor", type: "comfort" },
+            { text: "The darkness is just a shadow cast by something bright nearby.", author: "Perspective Node", type: "comfort" },
+            { text: "You can start over at any hour of the day. 12 PM, 4 PM, 9 PM.", author: "Time Reclamation", type: "comfort" },
+            { text: "Be proud of how quiet you can keep your courage when needed.", author: "Quiet Strength", type: "comfort" },
+            { text: "Every cell in your body is working hard to keep you alive. You are loved from within.", author: "Biological Truth", type: "comfort" },
+            { text: "Anxiety is a bad narrator. Don't believe its storyline.", author: "Cognitive Shift", type: "comfort" },
+            { text: "You do not have to carry the weight of tomorrow, tonight.", author: "Daily Boundary", type: "comfort" },
+            { text: "Softness is not weakness. It takes power to remain vulnerable.", author: "Philosophical Target", type: "comfort" },
+            { text: "Your story is worth finishing. Don't close the book early.", author: "Narrative Node", type: "comfort" },
+            { text: "You are a deep ocean; this panic is just a surface wave.", author: "Zen Analogy", type: "comfort" },
+            { text: "It is okay to let people look at you while you are repairing.", author: "Social Permission", type: "comfort" },
+            { text: "Nothing is wrong with needing a break from your own head.", author: "Mental Health Standard", type: "comfort" },
+            { text: "You don't have to explain your pain to make it real.", author: "Validation Core", type: "comfort" },
+            { text: "A step backward is still part of the dance.", author: "Movement Perspective", type: "comfort" },
+            { text: "No feeling is final. Go easy on yourself.", author: "Rilke", type: "comfort" },
+            { text: "You are holding a lot of invisible plates. Give yourself credit.", author: "Life Audit", type: "comfort" },
+            { text: "The sun doesn't apologize for being blinding; you shouldn't apologize for existing.", author: "Metaphor", type: "comfort" },
+            { text: "Your nervous system is just trying to protect you. Thank it, then tell it you're safe.", author: "Somatic Experiencing", type: "comfort" },
+            { text: "You are safe in this chair. Breathe down into your feet.", author: "Grounding Script", type: "comfort" },
+            { text: "The version of you that didn't know what to do is pardoned.", author: "Forgiveness Act", type: "comfort" },
+            { text: "If no one told you today: you are valued and your presence matters.", author: "Human Core", type: "comfort" },
+            { text: "You are changing for the better, even when it feels like breaking.", author: "Growth Node", type: "comfort" },
+            { text: "Hold on. The light will look beautiful when you find it again.", author: "Hope Metric", type: "comfort" },
+            { text: "You are not a burden. You are a human being going through a phase.", author: "Identity Correction", type: "comfort" },
+            { text: "Rest your mind. The problems can wait for a sunnier dawn.", author: "Nocturnal Directive", type: "comfort" },
+
+            // --- MOTIVATION (52-102) ---
+            { text: "It does not matter how slowly you go as long as you do not stop.", author: "Confucius", type: "motivation" },
+            { text: "The human capacity for burden is like bamboo- far more flexible than you'd believe.", author: "Jodi Picoult", type: "motivation" },
+            { text: "You are surviving 100% of your worst days. Your track record is perfect.", author: "Metrics Core", type: "motivation" },
+            { text: "Even the darkest night will end and the sun will rise.", author: "Victor Hugo", type: "motivation" },
+            { text: "Start by doing what's necessary; then do what's possible; and suddenly you are doing the impossible.", author: "Francis of Assisi", type: "motivation" },
+            { text: "Courage doesn't always roar. Sometimes it's the quiet voice saying, 'I will try again tomorrow.'", author: "Mary Anne Radmacher", type: "motivation" },
+            { text: "Action is the foundational key to all success.", author: "Picasso", type: "motivation" },
+            { text: "The best way out is always through.", author: "Robert Frost", type: "motivation" },
+            { text: "Do what you can, with what you have, where you are.", author: "Theodore Roosevelt", type: "motivation" },
+            { text: "You miss 100% of the shots you don't take.", author: "Wayne Gretzky", type: "motivation" },
+            { text: "Fall seven times, stand up eight.", author: "Japanese Proverb", type: "motivation" },
+            { text: "Everything you've ever wanted is on the other side of fear.", author: "George Addair", type: "motivation" },
+            { text: "The only way to predict the future is to create it.", author: "Peter Drucker", type: "motivation" },
+            { text: "Believe you can and you're halfway there.", author: "Roosevelt", type: "motivation" },
+            { text: "Don't count the days, make the days count.", author: "Muhammad Ali", type: "motivation" },
+            { text: "You are stronger than your excuses.", author: "Internal Discipline", type: "motivation" },
+            { text: "The secret of getting ahead is getting started.", author: "Mark Twain", type: "motivation" },
+            { text: "Focus on the step in front of you, not the whole staircase.", author: "Climbing Standard", type: "motivation" },
+            { text: "Defeat is not bitter unless you swallow it.", author: "Joe Clark", type: "motivation" },
+            { text: "Energy flows where attention goes.", author: "Huna Principle", type: "motivation" },
+            { text: "Small, daily steps over time compound into massive transformations.", author: "Atomic Habits", type: "motivation" },
+            { text: "Opportunities don't happen, you create them.", author: "Chris Grosser", type: "motivation" },
+            { text: "Hard times don't create heroes. It is during hard times that the 'hero' within us is revealed.", author: "Bob Riley", type: "motivation" },
+            { text: "It always seems impossible until it's done.", author: "Nelson Mandela", type: "motivation" },
+            { text: "Don't let yesterday take up too much of today.", author: "Will Rogers", type: "motivation" },
+            { text: "You didn't come this far to only come this far.", author: "Milestone Metric", type: "motivation" },
+            { text: "Action cures fear. Indecision creates it.", author: "Tactical Execution", type: "motivation" },
+            { text: "The pain of discipline is nothing compared to the pain of regret.", author: "Stoic Target", type: "motivation" },
+            { text: "If you're going through hell, keep going.", author: "Winston Churchill", type: "motivation" },
+            { text: "Build your own dreams, or someone else will hire you to build theirs.", author: "Farrah Gray", type: "motivation" },
+            { text: "You choose your focus. Choose what makes you expand.", author: "Neuro-Vector", type: "motivation" },
+            { text: "Consistency beats talent when talent fails to show up.", author: "Athletic Axiom", type: "motivation" },
+            { text: "Great things are done by a series of small things brought together.", author: "Vincent Van Gogh", type: "motivation" },
+            { text: "Your potential is a limitless resource. Mine it.", author: "Industrial Mindset", type: "motivation" },
+            { text: "Make each day your masterpiece.", author: "John Wooden", type: "motivation" },
+            { text: "The struggle you're in today is developing the strength you need for tomorrow.", author: "Robert Tew", type: "motivation" },
+            { text: "Be the change that you wish to see in the world.", author: "Mahatma Gandhi", type: "motivation" },
+            { text: "You don't need a perfect plan. You just need to move forward.", author: "Velocity Standard", type: "motivation" },
+            { text: "Stop waiting for the perfect moment. Take the moment and make it perfect.", author: "Unknown", type: "motivation" },
+            { text: "Doubt kills more dreams than failure ever will.", author: "Suzy Kassem", type: "motivation" },
+            { text: "Do one thing every day that scares you.", author: "Eleanor Roosevelt", type: "motivation" },
+            { text: "The best revenge is massive success.", author: "Frank Sinatra", type: "motivation" },
+            { text: "Your life only gets better when you get better.", author: "Personal Audit", type: "motivation" },
+            { text: "Out of difficulties grow miracles.", author: "Jean de la Bruyere", type: "motivation" },
+            { text: "Keep your face always toward the sunshine—and shadows will fall behind you.", author: "Walt Whitman", type: "motivation" },
+            { text: "The contrast is where you find what you truly want.", author: "Alignment Theory", type: "motivation" },
+            { text: "Discomfort is the price of admission for a meaningful life.", author: "Susan David", type: "motivation" },
+            { text: "Wake up with determination. Go to bed with satisfaction.", author: "Performance Cycle", type: "motivation" },
+            { text: "Your speed doesn't matter; forward is forward.", author: "Linear Vector", type: "motivation" },
+            { text: "The harder you work for something, the greater you'll feel when you achieve it.", author: "Achievement Engine", type: "motivation" },
+            { text: "Prove it to yourself, not to them.", author: "Internal Validation", type: "motivation" },
+
+            // --- MINDFULNESS (103-153) ---
+            { text: "Breathe in experience, breathe out poetry.", author: "Muriel Rukeyser", type: "mindfulness" },
+            { text: "The present moment is filled with joy and happiness. If you are attentive, you will see it.", author: "Thich Nhat Hanh", type: "mindfulness" },
+            { text: "Be here now.", author: "Ram Dass", type: "mindfulness" },
+            { text: "Feel the texture of the air entering your nostrils right now.", author: "Somatic Focus", type: "mindfulness" },
+            { text: "Quiet the mind and the soul will speak.", author: "Ma Jaya Sati Bhagavati", type: "mindfulness" },
+            { text: "Mindfulness isn't difficult, we just need to remember to do it.", author: "Sharon Salzberg", type: "mindfulness" },
+            { text: "Look at a single object near you. Notice three details about its composition.", author: "Grounding Task", type: "mindfulness" },
+            { text: "Do not dwell in the past, do not dream of the future, concentrate the mind on the present moment.", author: "Buddha", type: "mindfulness" },
+            { text: "Feel the weight of your body pressing down onto the seat beneath you.", author: "Somatic Baseline", type: "mindfulness" },
+            { text: "The mind is a superb instrument if used rightly. Used wrongly, however, it becomes very destructive.", author: "Eckhart Tolle", type: "mindfulness" },
+            { text: "Unclench your jaw. Drop your shoulders away from your ears.", author: "Physical Check", type: "mindfulness" },
+            { text: "Within you, there is a stillness and a sanctuary to which you can retreat at any time.", author: "Hermann Hesse", type: "mindfulness" },
+            { text: "Realize deeply that the present moment is all you have.", author: "Eckhart Tolle", type: "mindfulness" },
+            { text: "Notice your pulse. It is the rhythmic proof of your enduring life.", author: "Bio-Anchor", type: "mindfulness" },
+            { text: "Feel your belly expand with your next breath. Let it hold for three seconds.", author: "Vagus Nerve Trigger", type: "mindfulness" },
+            { text: "As you breathe out, imagine releasing the muscular tension in your neck.", author: "Somatic Sweep", type: "mindfulness" },
+            { text: "He who is rooted deep has no fear of the wind.", author: "Lao Tzu", type: "mindfulness" },
+            { text: "Nothing exists outside of this immediate, local square yard of space.", author: "Localization Protocol", type: "mindfulness" },
+            { text: "Listen to the farthest sound you can locate right now.", author: "Auditory Tracking", type: "mindfulness" },
+            { text: "Your thoughts are just clouds floating across an empty blue sky. Let them drift.", author: "Metaphor Core", type: "mindfulness" },
+            { text: "Life is available only in the present.", author: "Thich Nhat Hanh", type: "mindfulness" },
+            { text: "Be the observer of your thoughts, not the victim of them.", author: "CBT Framework", type: "mindfulness" },
+            { text: "Allow this exact second to be exactly as it is without trying to alter it.", author: "Radical Presence", type: "mindfulness" },
+            { text: "The primary cause of unhappiness is never the situation but your thoughts about it.", author: "Eckhart Tolle", type: "mindfulness" },
+            { text: "Notice the temperature of the room on your exposed skin.", author: "Tactical Sensor", type: "mindfulness" },
+            { text: "Wisdom comes with the ability to stand still in the storm.", author: "Stoic Mind", type: "mindfulness" },
+            { text: "Breathe. You are simply data passing through a grand universe.", author: "Perspective Shift", type: "mindfulness" },
+            { text: "Where you are right now is the center of the world's attention for you.", author: "Spatial Target", type: "mindfulness" },
+            { text: "The power is always in the absolute present.", author: "Presence Core", type: "mindfulness" },
+            { text: "Open your hands. Let your palms face upward. Release your grip on control.", author: "Somatic Release", type: "mindfulness" },
+            { text: "Watch your next thought arise, peak, and dissolve. Everything has a lifespan.", author: "Insight Vector", type: "mindfulness" },
+            { text: "Peace is an inside job.", author: "Unknown", type: "mindfulness" },
+            { text: "Calmness is a superpower.", author: "Zen Axiom", type: "mindfulness" },
+            { text: "Step out of the mental commentary track. Just observe the world's raw colors.", author: "Sensory Mode", type: "mindfulness" },
+            { text: "You are here. You are breathing. You are stable.", author: "Tri-Anchor Protocol", type: "mindfulness" },
+            { text: "Do not let the noise of the world drown out your inner voice.", author: "Steve Jobs", type: "mindfulness" },
+            { text: "The current breath is the only one that can support your life right now.", author: "Anatomy Fact", type: "mindfulness" },
+            { text: "Slow down your scanning. Read each word with deliberate weight.", author: "Focus Target", type: "mindfulness" },
+            { text: "Every storm runs out of rain. Stand firm in the field.", author: "Nature Framework", type: "mindfulness" },
+            { text: "You cannot stop the waves, but you can learn to surf.", author: "Jon Kabat-Zinn", type: "mindfulness" },
+            { text: "Your mind is a room. You get to decide what furniture stays.", author: "Metaphor Node", type: "mindfulness" },
+            { text: "Look closely at the screen. Notice the clean vectors of the fonts.", author: "Visual Lock", type: "mindfulness" },
+            { text: "Breathe in clarity. Breathe out old narratives.", author: "Cycle Reset", type: "mindfulness" },
+            { text: "The present moment is the only place where true choices can be made.", author: "Existential Truth", type: "mindfulness" },
+            { text: "Let go of the need to have a mental opinion on everything.", author: "Neutral Mindset", type: "mindfulness" },
+            { text: "You are the space in which your thoughts happen.", author: "Deep Consciousness", type: "mindfulness" },
+            { text: "Trace the outline of your phone or keyboard with your eyes. Stay focused.", author: "Tracking Drill", type: "mindfulness" },
+            { text: "Feel the expansion of your ribcage. That is structural power.", author: "Biometric Anchor", type: "mindfulness" },
+            { text: "Quiet minds bring internal stability.", author: "Philosophical Rule", type: "mindfulness" },
+            { text: "The destination is already here: this very moment.", author: "Zen Framework", type: "mindfulness" },
+            { text: "Rest inside this breath. You have arrived safely.", author: "Final Grounding", type: "mindfulness" },
+
+            // --- REALITY CHECK (154-204) ---
+            { text: "We suffer more often in imagination than in reality.", author: "Seneca", type: "reality" },
+            { text: "You don't have to control your thoughts. You just have to stop letting them control you.", author: "Dan Millman", type: "reality" },
+            { text: "Feelings are not facts. They are just weather reports from your limbic system.", author: "CBT Baseline", type: "reality" },
+            { text: "If it won't matter in 5 years, do not spend more than 5 minutes panicking over it.", author: "Time Rule", type: "reality" },
+            { text: "Am I reacting to what is actually happening, or what I fear might happen?", author: "Isolator Query", type: "reality" },
+            { text: "You cannot control the actions of others, only your response matrix.", author: "Stoic Axis", type: "reality" },
+            { text: "The worst things in my life never actually occurred.", author: "Mark Twain", type: "reality" },
+            { text: "No amount of anxiety can change the future, and no amount of regret can change the past.", author: "Time Invariance", type: "reality" },
+            { text: "Is this thought helpful? If not, why are we processing it?", author: "Functional Audit", type: "reality" },
+            { text: "You are interpreting a situation; you are not seeing absolute truth.", author: "Cognitive Filter", type: "reality" },
+            { text: "Most people are too worried about their own flaws to analyze yours.", author: "Social Truth", type: "reality" },
+            { text: "Your brain is hardwired to focus on threats. It is lying to keep you safe.", author: "Evolutionary Biology", type: "reality" },
+            { text: "Don't take criticism from someone you wouldn't take advice from.", author: "Filter Standard", type: "reality" },
+            { text: "You don't need to win every argument inside your own head.", author: "Internal Peace", type: "reality" },
+            { text: "Are you actually stuck, or are you just uncomfortable with the speed of growth?", author: "Identity Check", type: "reality" },
+            { text: "Nothing is as important as you think it is while you are thinking about it.", author: "Daniel Kahneman", type: "reality" },
+            { text: "Worrying is like paying a debt you don't owe.", author: "Financial Metaphor", type: "reality" },
+            { text: "Your past self survived with less tools than you possess now.", author: "Inventory Check", type: "reality" },
+            { text: "Stop treating your preferences as absolute cosmic laws.", author: "Ego Filter", type: "reality" },
+            { text: "Your current discomfort is the breaking of an old shell.", author: "Metaphor Axis", type: "reality" },
+            { text: "You are comparing your chaotic interior with everyone else's curated exterior.", author: "Comparison Trap", type: "reality" },
+            { text: "This day is an isolated unit. Treat it as its own lifecycle.", author: "Containerization", type: "reality" },
+            { text: "The world won't collapse if you drop the ball for an evening.", author: "Redundancy Truth", type: "reality" },
+            { text: "You are overestimating the difficulty and underestimating your adaptation rate.", author: "Calculation Adjustment", type: "reality" },
+            { text: "You are not your thoughts; you are the context observing them.", author: "ACT Framework", type: "reality" },
+            { text: "Stop trying to read the minds of people who can barely manage their own thoughts.", author: "Boundary Setting", type: "reality" },
+            { text: "A crisis is often just a transition phase whose name you haven't learned yet.", author: "Perspective Node", type: "reality" },
+            { text: "You are not special for having flaws. Everyone is handling an active malfunction.", author: "Universal Truth", type: "reality" },
+            { text: "You don't owe anyone an optimized performance profile 24/7.", author: "Exertion Limit", type: "reality" },
+            { text: "Is this catastrophe real, or did you just miss a meal or sleep?", author: "Somatic Audit", type: "reality" },
+            { text: "The universe does not have a personal grudge against your platform.", author: "Cosmic Balance", type: "reality" },
+            { text: "You are mixing up a temporary mood with your permanent identity.", author: "Error Trapping", type: "reality" },
+            { text: "If you want to fly, you have to give up the things that weigh you down.", author: "Toni Morrison", type: "reality" },
+            { text: "Your value isn't tied to your productivity output.", author: "Anti-Capitalist Anchor", type: "reality" },
+            { text: "Perfection is a myth designed to sell you things you don't need.", author: "System Truth", type: "reality" },
+            { text: "You can be completely right and still choose to stay silent for your own sanity.", author: "Tactical Choice", type: "reality" },
+            { text: "Anxiety feels like an emergency, but it's just an electrical storm.", author: "Neuro-Data", type: "reality" },
+            { text: "You cannot skip the work but you can definitely skip the self-sabotage.", author: "Efficiency Directive", type: "reality" },
+            { text: "Are you looking for a solution or just decorating your problem?", author: "Reality Check", type: "reality" },
+            { text: "Your mistakes are data points, not structural verdicts.", author: "Development Metric", type: "reality" },
+            { text: "No one is coming to save you. This is excellent news: you have the keys.", author: "Sovereignty Act", type: "reality" },
+            { text: "The obstacle is the path.", author: "Zen/Stoic Maxim", type: "reality" },
+            { text: "You are projecting past failures onto an empty future space.", author: "Projection Trap", type: "reality" },
+            { text: "You can handle anything that happens in real time. You can't handle hypothetical futures.", author: "Limits of Processing", type: "reality" },
+            { text: "Blaming others keeps you dependent on their framework.", author: "Responsibility Act", type: "reality" },
+            { text: "You are allowed to alter your mind when presented with new coordinates.", author: "Logic Gate", type: "reality" },
+            { text: "The opinion of 10,000 men is of no value if none of them know the facts.", author: "Marcus Aurelius", type: "reality" },
+            { text: "You don't need a massive audience to validate your local truth.", author: "Scale Check", type: "reality" },
+            { text: "If you change the way you look at things, the things you look at change.", author: "Wayne Dyer", type: "reality" },
+            { text: "The sun shines on the good and bad alike. It doesn't judge. Neither should you.", author: "Naturalism", type: "reality" },
+            { text: "You are completely capable of surviving this day.", author: "Final Baseline", type: "reality" }
+        ];
+
+        let lastIndex = -1;
+
+        function getAllQuotes() {
+            const localData = localStorage.getItem('my_custom_quotes');
+            if (localData) {
+                const parsed = JSON.parse(localData);
+                return [...defaultQuotes, ...parsed];
+            }
+            return defaultQuotes;
+        }
+
+        function getNewQuote() {
+            const quoteEl = document.getElementById('quote');
+            const authorEl = document.getElementById('author');
+            const tagEl = document.getElementById('tag');
+            const allQuotes = getAllQuotes();
+            
+            quoteEl.style.opacity = 0;
+            authorEl.style.opacity = 0;
+            tagEl.style.opacity = 0;
+            
+            setTimeout(() => {
+                let randomIndex;
+                do {
+                    randomIndex = Math.floor(Math.random() * allQuotes.length);
+                } while (randomIndex === lastIndex && allQuotes.length > 1);
+                
+                lastIndex = randomIndex;
+                const chosen = allQuotes[randomIndex];
+                
+                quoteEl.innerText = `"${chosen.text}"`;
+                authorEl.innerText = `— ${chosen.author || 'Unknown'}`;
+                
+                tagEl.className = 'tag';
+                if (chosen.type === 'comfort') {
+                    tagEl.innerText = 'Comfort / Validation';
+                    tagEl.classList.add('tag-comfort');
+                } else if (chosen.type === 'motivation') {
+                    tagEl.innerText = 'Motivation / Hope';
+                    tagEl.classList.add('tag-motivation');
+                } else if (chosen.type === 'mindfulness') {
+                    tagEl.innerText = 'Mindfulness / Grounding';
+                    tagEl.classList.add('tag-mindfulness');
+                } else if (chosen.type === 'reality') {
+                    tagEl.innerText = 'Reality Check';
+                    tagEl.classList.add('tag-reality');
+                } else {
+                    tagEl.innerText = 'My Reminder';
+                    tagEl.classList.add('tag-custom');
+                }
+                
+                quoteEl.style.opacity = 1;
+                authorEl.style.opacity = 1;
+                tagEl.style.opacity = 1;
+            }, 350);
+        }
+
+        function addCustomQuote() {
+            const textInput = document.getElementById('customText');
+            const authorInput = document.getElementById('customAuthor');
+            const typeInput = document.getElementById('customType');
+            const successMsg = document.getElementById('successMsg');
+
+            if (!textInput.value.trim()) {
+                alert("Please enter a quote or message before saving.");
+                return;
+            }
+
+            const newQuote = {
+                text: textInput.value.trim(),
+                author: authorInput.value.trim() || "Myself",
+                type: typeInput.value
+            };
+
+            let currentCustom = localStorage.getItem('my_custom_quotes');
+            let customArray = currentCustom ? JSON.parse(currentCustom) : [];
+            
+            customArray.push(newQuote);
+            localStorage.setItem('my_custom_quotes', JSON.stringify(customArray));
+
+            textInput.value = '';
+            authorInput.value = '';
+            
+            successMsg.style.display = 'block';
+            setTimeout(() => { successMsg.style.opacity = 1; }, 10);
+            
+            setTimeout(() => {
+                successMsg.style.opacity = 0;
+                setTimeout(() => { successMsg.style.display = 'none'; }, 300);
+            }, 4000);
+        }
+    </script>
+</body>
+</html>
